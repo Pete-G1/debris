@@ -14,7 +14,7 @@ shots = pygame.sprite.Group()
 
 Asteroid.containers = (asteroids, updatable, drawable)
 Player.containers = (updatable, drawable)
-AsteroidField.containers = (updatable,)
+AsteroidField.containers = (updatable)
 Shot.containers = (shots, updatable, drawable)
 
 
@@ -48,7 +48,7 @@ def main():
                 if shot.collision_check(asteroid):
                     print("Collision Detected!")
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split(asteroid_field)
                     
 
 
